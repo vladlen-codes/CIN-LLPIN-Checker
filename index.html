@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIN &amp; LLPIN Checker: read any Indian company number</title>
+    <meta
+      name="description"
+      content="Paste a list of Indian CINs and LLPINs and see, for each one, whether it is valid, exactly what is wrong if it is not, and what it encodes: company or LLP, listed or unlisted, state, year of incorporation and company type."
+    />
+    <meta name="theme-color" content="#082a1c" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CIN &amp; LLPIN Checker" />
+    <meta
+      property="og:description"
+      content="Check Indian company and LLP numbers in bulk. Valid or not, and exactly what each one means."
+    />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23082a1c'/%3E%3Cpath d='M20.5 11.2a6 6 0 1 0 0 9.6' fill='none' stroke='%23cdff8c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a class="sr-only" href="#paste">Skip to the paste box</a>
+
+    <header class="masthead">
+      <div class="shell">
+        <a class="wordmark" href="./">
+          <span class="seal" aria-hidden="true">CIN</span>
+          <span class="on-wide">Company Number Checker</span>
+          <span class="on-narrow">CIN Checker</span>
+        </a>
+        <span class="spacer"></span>
+        <a
+          class="quiet-link"
+          href="https://www.mca.gov.in/mcafoportal/viewCompanyMasterData.do"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><span class="on-wide">Look up a company on MCA</span><span class="on-narrow">MCA</span>
+          ↗</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <!-- ---------------------------------------------------------- Hero -->
+      <div class="hero-wrap">
+        <div class="shell">
+          <section class="dark-panel">
+            <h1 class="hero-head">
+              Read any Indian company number in <span class="accent">one paste</span>.
+            </h1>
+
+            <p class="hero-lead">
+              Paste CINs and LLPINs, one per line. You get back whether each one is valid,
+              <strong>exactly what is wrong</strong> when it is not, and what it encodes: company or
+              LLP, listed or unlisted, state, year of incorporation and company type.
+            </p>
+
+            <!-- Paste box -->
+            <div class="composer" id="composer">
+              <div class="editor">
+                <div class="gutter" id="gutter" aria-hidden="true">1</div>
+                <label class="sr-only" for="paste">CINs and LLPINs, one per line</label>
+                <textarea
+                  id="paste"
+                  spellcheck="false"
+                  autocapitalize="characters"
+                  autocomplete="off"
+                  placeholder="L17110MH1973PLC019786&#10;U72900UR2019PTC010035&#10;AAA-1234&#10;&#10;Paste a whole column from a spreadsheet, or drop a .txt or .csv file here."
+                ></textarea>
+              </div>
+
+              <div class="composer-bar">
+                <span class="tally" id="tally">No identifiers yet</span>
+
+                <span class="samples">
+                  <span>Try:</span>
+                  <button class="chip" type="button" data-sample="cin">CINs</button>
+                  <button class="chip" type="button" data-sample="llpin">LLPINs</button>
+                  <button class="chip" type="button" data-sample="messy">A messy list</button>
+                </span>
+
+                <span class="spacer"></span>
+
+                <span class="composer-actions">
+                  <button class="btn btn-ghost btn-sm" type="button" id="clear">Clear</button>
+                  <button class="btn btn-accent" type="button" id="check">
+                    Check <kbd id="shortcut">⌘↵</kbd>
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <div id="notice" hidden></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ------------------------------------------------- What a CIN says -->
+      <section class="band band-card" id="explainer">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Every CIN carries six facts</h2>
+            <p>
+              A CIN is 21 characters, and each run of them means something. Here is
+              <span class="nowrap">L17110MH1973PLC019786</span>, read left to right. The same colours
+              are used on every result below.
+            </p>
+          </div>
+
+          <div class="anatomy-card">
+            <div class="anatomy" id="anatomy"></div>
+            <p class="scroll-hint">Swipe the row above to see all six →</p>
+            <div class="anatomy-foot">
+              <div>
+                <b>LLPINs too</b>
+                <p>
+                  An LLP has an LLPIN instead: three letters, a hyphen and four digits, like
+                  AAA-1234. It encodes no state or year, and nothing is guessed for it.
+                </p>
+              </div>
+              <div>
+                <b>Messy lists are fine</b>
+                <p>
+                  Lower case, stray spaces, a “CIN:” label, a comma-separated row from a
+                  spreadsheet. All of it is handled, and every clean-up is reported so nothing happens
+                  behind your back.
+                </p>
+              </div>
+              <div>
+                <b>No company names</b>
+                <p>
+                  A CIN does not contain the company's name, so no tool can read one out of it.
+                  This page decodes the number and gives you a one-click lookup on MCA for the
+                  name, the status and whether the company is still active.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------- Results -->
+      <section class="band" id="results" hidden>
+        <div class="shell">
+          <div class="results-head">
+            <h2 id="results-heading" tabindex="-1">Results</h2>
+            <span class="meta" id="results-meta"></span>
+          </div>
+
+          <div class="scoreboard" id="scoreboard"></div>
+
+          <div class="toolbar">
+            <div class="search">
+              <span class="icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+              </span>
+              <label class="sr-only" for="search">Search results</label>
+              <input id="search" type="search" placeholder="Search number, state, type or line" />
+            </div>
+
+            <label class="sr-only" for="filter-status">Filter by status</label>
+            <select class="filter" id="filter-status">
+              <option value="all">All statuses</option>
+              <option value="valid">Valid</option>
+              <option value="notes">Valid, with notes</option>
+              <option value="review">Needs a look</option>
+              <option value="invalid">Not valid</option>
+            </select>
+
+            <label class="sr-only" for="filter-kind">Filter by type</label>
+            <select class="filter" id="filter-kind">
+              <option value="all">Companies &amp; LLPs</option>
+              <option value="cin">Companies only</option>
+              <option value="llpin">LLPs only</option>
+              <option value="duplicates">Duplicates only</option>
+            </select>
+
+            <span class="spacer"></span>
+
+            <button class="btn btn-outline btn-sm" type="button" id="load-names">
+              Add company names
+            </button>
+            <input
+              type="file"
+              id="name-file"
+              accept=".csv,.tsv,.txt"
+              hidden
+              aria-label="A file of company names"
+            />
+
+            <button class="btn btn-outline btn-sm" type="button" id="copy-valid">
+              Copy valid numbers
+            </button>
+
+            <div class="menu">
+              <button
+                class="btn btn-primary btn-sm"
+                type="button"
+                id="export-open"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                Export <span aria-hidden="true">▾</span>
+              </button>
+              <div class="menu-panel" id="export-menu" hidden>
+                <button type="button" data-export="csv">
+                  Download CSV
+                  <small>Opens cleanly in Excel and Google Sheets</small>
+                </button>
+                <button type="button" data-export="json">
+                  Download JSON
+                  <small>Every field, including each issue</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="names-bar" id="names-bar" hidden></p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Line</th>
+                  <th scope="col">Number</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Entity</th>
+                  <th scope="col">Listing</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Year</th>
+                  <th scope="col">Company type</th>
+                  <th scope="col"><span class="sr-only">Details</span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+
+          <div class="paging" id="paging" hidden>
+            <button class="btn btn-outline btn-sm" type="button" id="prev">Previous</button>
+            <span id="page-label"></span>
+            <button class="btn btn-outline btn-sm" type="button" id="next">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      <div class="shell">
+        <p>
+          This page checks the <strong>format</strong> of a CIN or LLPIN and reads what the number
+          itself encodes. It does not confirm that a company exists or what its current status is.
+          MCA reissues a CIN when listing status, state or company type changes, so a decoded field
+          describes the company as it was when that number was issued. Everything runs in your
+          browser, so nothing you paste is sent anywhere.
+        </p>
+        <span class="spacer"></span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

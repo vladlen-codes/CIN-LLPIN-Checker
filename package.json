@@ -1,0 +1,12 @@
+{
+  "name": "cin-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Check Indian CINs and LLPINs in bulk, in the browser.",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "start": "node serve.js",
+    "build": "node build.js"
+  }
+}
