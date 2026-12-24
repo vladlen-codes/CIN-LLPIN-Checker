@@ -116,10 +116,12 @@ src/data.js       Reference data: state codes, company classes, NIC divisions
 src/names.js      Reads a company-name file and works out its columns
 test/             Unit tests, run with Node's own test runner:
                   cin.test.js covers the rules, real-cins.test.js checks
-                  28 published CINs still decode cleanly
+                  28 published CINs still decode cleanly, names.test.js
+                  covers the column detection in src/names.js
 build.js          Bundles the above into dist/index.html
 serve.js          Static file server for local preview
-docs/             Gap analysis against the existing FileSure checker
+demo/             Lists to drop onto the page: a clean batch, a name CSV,
+                  and one over the 10,000-entry limit (not published)
 ```
 
 The split that matters is `src/cin.js` against `app.js`. Every rule lives in
