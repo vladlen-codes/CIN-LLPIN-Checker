@@ -122,7 +122,13 @@ build.js          Bundles the above into dist/index.html
 serve.js          Static file server for local preview
 demo/             Lists to drop onto the page: a clean batch, a name CSV,
                   and one over the 10,000-entry limit (not published)
+tools/            export-chats.py, which writes ai-chats/ from the Claude
+                  Code session transcripts
 ```
+
+How it was built, and the two findings worth reading, are in
+[DEVELOPMENT-NOTES.md](DEVELOPMENT-NOTES.md). The AI sessions themselves are
+exported verbatim in [ai-chats/](ai-chats/).
 
 The split that matters is `src/cin.js` against `app.js`. Every rule lives in
 the engine, which takes text and returns plain objects, so the whole of the
